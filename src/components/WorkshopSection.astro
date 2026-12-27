@@ -23,19 +23,31 @@ const tracks = lang === 'ro' ? roTracks : enTracks;
 const copy = lang === 'ro'
   ? {
       eyebrow: 'SERVICIILE NOASTRE',
-      title: 'Un workshop de o zi cu echipa de leadership',
+      title: 'Un workshop de o zi cu oamenii cheie',
       intro: 'Pentru echipele de servicii software care văd furtuna și știu că jocul s-a schimbat.',
       subtitle: 'Două fețe ale aceleiași monede',
       sharedTitle: 'Totul lucrează împreună',
-      sharedFocus: ['Cum lucrează echipa de business winning împreună, sales și delivery', 'Importanța rolului de Delivery Manager', 'Managementul riscului la nivel de portofoliu de proiecte', 'Productized services']
+      sharedFocus: ['Cum lucrează echipa de business winning împreună, sales și delivery', 'Importanța rolului de Delivery Manager', 'Managementul riscului la nivel de portofoliu de proiecte', 'Productized services'],
+      details: [
+        'Pentru echipe de leadership, delivery managers, sales și manageri de departament',
+        'Până la 15 participanți',
+        'Face to face sau online, o zi întreagă',
+        '11310 EUR + cheltuieli de deplasare'
+      ]
     }
   : {
       eyebrow: 'OUR SERVICES',
-      title: 'A One Day Workshop with Your Leadership',
+      title: 'A one day workshop with your key people',
       intro: 'For software services teams who see the storm and know the game has changed.',
       subtitle: 'Two sides of the same coin',
       sharedTitle: 'Everything works together',
-      sharedFocus: ['How the business-winning team works together across sales and delivery', 'The importance of the Delivery Manager role', 'Risk management across the project portfolio', 'Productized services']
+      sharedFocus: ['How the business-winning team works together across sales and delivery', 'The importance of the Delivery Manager role', 'Risk management across the project portfolio', 'Productized services'],
+      details: [
+        'For leadership teams, delivery managers, sales and department managers',
+        'Up to 15 participants',
+        'Onsite or online, one full day',
+        '11310 EUR + travel expenses'
+      ]
     };
 ---
 
@@ -59,6 +71,9 @@ const copy = lang === 'ro'
       <ul>{copy.sharedFocus.map((item) => <li>{item}</li>)}</ul>
     </div>
   </div>
+  <ul class="workshop-details">
+    {copy.details.map((detail) => <li>{detail}</li>)}
+  </ul>
 </section>
 
 <style>
@@ -86,6 +101,9 @@ const copy = lang === 'ro'
   .track:not(.shared) ul { margin-top: auto; padding-top: 32px; }
   .track.shared ul { margin-top: 24px; }
   .track li { border-top: 1px solid var(--line-dark); margin: 0; padding: 9.8px 0; }
+  .workshop-details { background: rgb(255 255 255 / .07); border: 1px solid rgb(255 255 255 / .16); display: grid; gap: 14px 28px; grid-template-columns: 1fr; list-style: none; margin: 32px auto 0; max-width: 900px; padding: 22px 26px; }
+  .workshop-details li { display: flex; font-size: .875rem; gap: 10px; line-height: 1.45; margin: 0; padding: 0; }
+  .workshop-details li::before { color: var(--orange-light); content: '•'; flex: none; }
   @media (max-width: 900px) { .workshop-heading { grid-template-columns: 1fr; } .workshop-intro { margin-top: 28px; } .track-grid { grid-template-columns: 1fr; } .track h3 { max-width: 20ch; } }
   @media (max-width: 700px) { .workshop { padding-block: 48px; } h2 { font-size: 2.5rem; } .workshop-subtitle { margin-top: 36px; } .track-grid { gap: 16px; margin-top: 20px; } .track { padding: 28px 24px; } .track-label { margin-bottom: 24px; } .track h3 { font-size: 2rem; } }
   @media (max-width: 360px) { .track { padding-inline: 20px; } .track h3 { font-size: 1.75rem; } }
