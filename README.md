@@ -38,6 +38,38 @@ All commands are run from the root of the project, from a terminal:
 | `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
 | `npm run astro -- --help` | Get help using the Astro CLI                     |
 
+## Site password
+
+Pages and assets require a shared password in local development and on Vercel.
+Locally, the development server reads `LOCAL_SITE_PASSWORD` from the ignored
+`.env` file in the project root:
+
+```env
+LOCAL_SITE_PASSWORD=replace-with-your-own-password
+```
+
+In Vercel, add an environment variable named `LOCAL_SITE_PASSWORD` for each
+environment you want to protect (Production and/or Preview), then redeploy.
+Use the same value as locally if you want the same password. If the variable is
+missing on Vercel, requests fail closed with a 503 response.
+
+In the browser's sign-in prompt, enter any username and the configured password.
+Restart the local development server after changing its password. Keep it on
+localhost: HTTP Basic authentication does not encrypt credentials; use HTTPS
+on Vercel. `astro preview` does not apply the password gate. The `.env` file is
+not committed; each developer must set it up.
+
+## Search indexing during development
+
+The Romanian and English pages include a `noindex` robots meta tag. On Vercel,
+`vercel.json` also sends an `X-Robots-Tag: noindex` header for pages and assets.
+These directives ask supporting search engines not to index the site; they do
+not restrict access or protect content with a password. Already indexed URLs
+may take time to disappear after a crawler revisits them.
+
+Before launching publicly, remove the two robots meta tags and the Vercel
+`X-Robots-Tag` header, then redeploy.
+
 ## Rotating Quotes
 
 Edit the `quotes` array at the top of `src/components/QuotesSection.astro`:

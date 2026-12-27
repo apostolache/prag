@@ -83,7 +83,7 @@ const copy = lang === 'ro'
   summary:focus-visible .portrait img,
   details[open] .portrait img { filter: grayscale(0); transform: scale(1.015); }
   .team-number { background: var(--ink); color: var(--paper); font-size: .65rem; font-weight: 600; left: 16px; padding: 7px 10px; position: absolute; top: 15px; }
-  .bio-indicator { align-items: center; background: var(--team-accent); bottom: 16px; display: flex; font-size: 1.8rem; height: 44px; justify-content: center; line-height: 1; position: absolute; right: 16px; transition: background .15s ease, color .15s ease; width: 44px; }
+  .bio-indicator { align-items: center; background: var(--team-accent); bottom: 16px; color: var(--ink); display: flex; font-size: 1.8rem; height: 44px; justify-content: center; line-height: 1; position: absolute; right: 16px; transition: background .15s ease, color .15s ease; width: 44px; }
   .bio-indicator::after { content: '+'; }
   details[open] .bio-indicator::after { content: '-'; }
   summary:hover .bio-indicator { background: var(--paper); color: var(--ink); }

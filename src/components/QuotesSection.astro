@@ -71,7 +71,7 @@ const entries = quotes.filter((quote) => quote.text.trim() && quote.author.trim(
   .quote { align-self: center; grid-area: 1 / 1; min-width: 0; visibility: hidden; }
   .quote.active { animation: quote-swipe 420ms cubic-bezier(.22, .61, .36, 1) both; visibility: visible; }
   @keyframes quote-swipe { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }
-  figure { border-left: 6px solid var(--yellow); margin: 0; padding-left: 32px; }
+  figure { border-left: 6px solid var(--orange); margin: 0; padding-left: 32px; }
   .quote.delivery figure { border-left-color: var(--blue); }
   .quote.mixed figure { border-image: linear-gradient(to bottom, var(--orange) 50%, var(--blue) 50%) 1; }
   blockquote { margin: 0; max-width: 1000px; }

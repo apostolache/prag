@@ -3,11 +3,10 @@
 ## Identity
 
 The Furtuna Din IT identity is bold, technical and directional. It combines a deep
-navy foundation with cyan transformation and electric-yellow momentum.
+navy foundation with cyan transformation and sunset-orange momentum.
 
 The logo uses a symbolic storm vortex in Storm Blue (`#143F61`) and Sunset Orange
-(`#BD4D1F`). These logo-specific colors are separate from the website's section
-and interface palette.
+(`#BD4D1F`). Sunset Orange is also used across the website's accents.
 
 ## Color Palette
 
@@ -15,12 +14,14 @@ and interface palette.
 | --- | --- | --- |
 | Deep Navy | `#0B1F33` | Trust, stability, expertise |
 | Cyan Flow | `#47BBD3` | Change, innovation, movement |
-| Electric Yellow | `#E8F500` | Energy, focus, decisive action |
+| Sunset Orange | `#BD4D1F` | Energy, focus, decisive action |
 | Mist Gray | `#E6EEF2` | Clarity, balance, space |
 
 - Navy is used for text and dark bands.
 - Cyan is the primary digital transformation accent.
-- Yellow is the primary call-to-action and momentum accent.
+- Orange is the primary call-to-action and momentum accent. Use `#FFB184` on
+  dark backgrounds and `#A44119` for small text on light backgrounds. The gray
+  hero highlight uses yellow (`#E8F500`) text.
 - Mist Gray is the main light surface.
 - The logo uses Storm Blue and Sunset Orange; avoid the previous PRAG palette.
 
@@ -36,10 +37,10 @@ and interface palette.
 - Use square-edged panels, hard rules and geometric blocks.
 - Avoid pills, heavy rounded corners, ornamental gradients and soft shadows.
 - Preserve strong full-width section alternation: mist, navy, mist.
-- Use cyan/yellow for small accents and tinted navy/cyan surfaces for larger areas.
+- Use cyan/orange for small accents and tinted navy/cyan surfaces for larger areas.
 - Keep horizontal gutters at `clamp(20px, 4vw, 64px)`.
 - Give the workshop section a distinct navy background and cyan top rule; keep
-  its commercial and delivery cards light with yellow and cyan top accents.
+  its commercial and delivery cards light with orange and cyan top accents.
 
 ## Brand Lockup
 
@@ -51,7 +52,7 @@ and interface palette.
 
 ## Visual Language
 
-- **Change / transformation:** cyan and yellow directional forms.
+- **Change / transformation:** cyan and orange directional forms.
 - **Systems / complexity:** interlocking navy and cyan geometry.
 - **Direction / progress:** forward-moving bands and angled arrows.
 
@@ -59,7 +60,7 @@ and interface palette.
 
 - Use Navy on Mist for primary text.
 - Keep Mist on Navy for dark surfaces.
-- Cyan or Yellow are accent colors, not the only indicator of meaning.
+- Cyan or orange are accent colors, not the only indicator of meaning.
 - Focus rings use cyan at 3px with clear offset.
 - Form controls and navigation remain keyboard accessible and touch friendly.
 - Preserve reduced-motion behavior for quote and disclosure transitions.

@@ -13,6 +13,7 @@ const lang = 'en';
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width" />
+		<meta name="robots" content="noindex" />
 		<meta name="theme-color" content="#0B1F33" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<title>Furtuna Din IT — Strategy, organization, delivery</title>
@@ -43,7 +44,8 @@ const lang = 'en';
 	@font-face { font-family: 'Apercu'; src: local('Apercu Regular'), local('Apercu'); font-weight: 400; font-display: swap; }
 	:root {
 		--ink: #0B1F33; --navy: #0B1F33; --blue: #47BBD3; --cyan: #47BBD3;
-		--orange: #E8F500; --yellow: #E8F500; --red: var(--yellow);
+		--orange: #BD4D1F; --orange-deep: #A44119; --orange-light: #FFB184;
+		--red: var(--orange);
 		--paper: #E6EEF2; --mist: #E6EEF2;
 		--line-dark: rgb(11 31 51 / 18%); --line-light: rgb(230 238 242 / 20%);
 		--body: 'Inter', sans-serif; --display: 'Montserrat', 'Inter', sans-serif;
@@ -55,7 +57,7 @@ const lang = 'en';
 	h1, h2, h3 { font-family: var(--display); }
 	main#top h1, main#top h2, main#top h3 { font-weight: 800; letter-spacing: -.04em; line-height: 1.04; text-transform: none; }
 	main#top h1 { font-size: clamp(2.38rem, 4.9vw, 4.9rem); max-width: 1000px; }
-	main#top h1 .hero-accent { color: var(--yellow) !important; -webkit-text-fill-color: var(--yellow); }
+	main#top h1 .hero-accent { color: #e8f500 !important; -webkit-text-fill-color: #e8f500; }
 	main#top .intro { line-height: 1.55; }
 	@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 	::selection { background: var(--blue); color: var(--paper); }
