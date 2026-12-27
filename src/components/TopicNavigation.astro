@@ -1,8 +1,12 @@
 ---
-const topics = ['AI', 'Pricing', 'Value', 'Delivery', 'Leadership', 'Organizations', 'Clients', 'Strategy'];
+interface Props { lang?: 'ro' | 'en'; }
+const { lang = 'ro' } = Astro.props;
+const roTopics = ['AI', 'Prețuri', 'Valoare', 'Livrare', 'Leadership', 'Organizații', 'Clienți', 'Strategie'];
+const enTopics = ['AI', 'Pricing', 'Value', 'Delivery', 'Leadership', 'Organizations', 'Clients', 'Strategy'];
+const topics = lang === 'ro' ? roTopics : enTopics;
 ---
 <section class="topic-section" aria-labelledby="topic-title">
-  <p id="topic-title">Topics</p>
+  <p id="topic-title">{lang === 'ro' ? 'Teme' : 'Topics'}</p>
   <div class="topics">{topics.map((topic, index) => <a href="#episodes"><span>0{index + 1}</span>{topic}<b aria-hidden="true">↗</b></a>)}</div>
 </section>
 <style>

@@ -1,14 +1,16 @@
+---
+interface Props { lang?: 'ro' | 'en'; }
+const { lang = 'ro' } = Astro.props;
+const copy = lang === 'ro'
+  ? { eyebrow: 'CE SE ÎNTÂMPLĂ ÎN SERVICIILE SOFTWARE', title: 'AI rescrie industria de Software Services', accent: 'Cum te adaptezi?', intro: 'Pentru companii de software care trebuie să își schimbe strategia, organizarea și livrarea în era AI.', action: 'Explorează serviciile' }
+  : { eyebrow: 'WHAT IS HAPPENING IN SOFTWARE SERVICES', title: 'AI is rewriting the software services industry', accent: 'How do you adapt?', intro: 'For software services businesses that need to change their strategy, organization and delivery in the AI era.', action: 'Explore the services' };
+---
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero-copy">
-    <p class="eyebrow">What happens to a software services business when the cost of producing software collapses?</p>
-    <h1 id="hero-title">Fixed Price can’t fix a broken T&amp;M model.</h1>
-    <p class="intro">You can't sell outcomes with an organization built to sell hours.</p>
-    <a class="action-link" href="#workshop">Explore the workshop <span aria-hidden="true">→</span></a>
-  </div>
-  <div class="threshold-art" aria-hidden="true">
-    <span class="vertical blue"></span><span class="vertical red"></span>
-    <span class="diagonal"></span><span class="horizontal"></span>
-    <span class="marker">COMMERCIAL / DELIVERY</span>
+    <p class="eyebrow">{copy.eyebrow}</p>
+    <h1 id="hero-title">{copy.title}:<br /><span class="hero-accent">{copy.accent}</span></h1>
+    <p class="intro">{copy.intro}</p>
+    <a class="action-link" href="#workshop">{copy.action} <span aria-hidden="true">→</span></a>
   </div>
 </section>
 
@@ -16,18 +18,18 @@
   .hero { display: grid; min-height: min(770px, calc(100vh - 100px)); overflow: hidden; position: relative; }
   .hero-copy { align-self: center; max-width: 1100px; padding: clamp(70px, 10vw, 154px) clamp(20px, 4vw, 64px) clamp(78px, 9vw, 126px); position: relative; z-index: 1; }
   .eyebrow { color: var(--blue); font-size: .7rem; font-weight: 700; letter-spacing: .11em; margin: 0 0 24px; text-transform: uppercase; }
-  h1 { font-size: clamp(3.4rem, 8.9vw, 9.6rem); font-weight: 600; letter-spacing: -.065em; line-height: .83; margin: 0; max-width: 1050px; text-transform: uppercase; }
+  h1 { font-size: clamp(2.38rem, 4.361vw, 4.214rem); font-weight: 800; letter-spacing: -.06em; line-height: .88; margin: 0; max-width: 1050px; text-transform: uppercase; }
+  h1 .hero-accent {
+    background: #666;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    color: var(--yellow);
+    display: inline;
+    padding: .02em .12em .08em;
+  }
   .intro { font-size: clamp(1rem, 1.35vw, 1.35rem); line-height: 1.35; margin: 43px 0 28px; max-width: 570px; }
   .action-link { align-items: center; border-bottom: 2px solid var(--red); color: var(--ink); display: inline-flex; font-size: .74rem; font-weight: 700; letter-spacing: .09em; min-height: 44px; padding-block: 8px; text-decoration: none; text-transform: uppercase; transition: color .2s ease; }
   .action-link:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
   .action-link:hover { color: var(--blue); }
   .action-link span { color: var(--red); font-size: 1.25rem; margin-left: 8px; }
-  .threshold-art { background: var(--blue); bottom: 11%; height: 40%; pointer-events: none; position: absolute; right: 0; width: min(36vw, 480px); }
-  .vertical, .horizontal, .diagonal { display: block; position: absolute; }
-  .vertical.blue { background: var(--paper); height: 58%; left: 24%; top: -16%; width: 10px; }
-  .vertical.red { background: var(--red); bottom: -12%; height: 58%; left: 55%; top: auto; width: 22px; }
-  .horizontal, .diagonal { display: none; }
-  .threshold-art::before { background: var(--ink); content: ''; height: 108px; left: -72px; position: absolute; top: 40%; width: 108px; }
-  .marker { background: var(--ink); bottom: 22px; color: var(--paper); font-size: .58rem; font-weight: 600; letter-spacing: .12em; padding: 10px 12px; position: absolute; right: 22px; z-index: 1; }
-  @media (max-width: 700px) { .hero { min-height: 0; } .hero-copy { padding-top: 48px; } .threshold-art { bottom: 4%; height: 25%; opacity: .9; width: 65vw; } .intro { margin-top: 28px; max-width: 100%; } }
 </style>

@@ -1,18 +1,27 @@
 ---
+interface Props { lang?: 'ro' | 'en'; }
+const { lang = 'ro' } = Astro.props;
+const copy = lang === 'ro'
+  ? { services: 'Servicii', questions: 'Întrebări', team: 'Echipa', contact: 'Contact', description: 'Consultanță pentru companii de software în era AI', home: 'Pagina principală Furtuna Din IT', switch: '🇬🇧', switchLabel: 'English', switchHref: '/en/', primaryNav: 'Navigare principală' }
+  : { services: 'Services', questions: 'Questions', team: 'Team', contact: 'Contact', description: 'Consultancy for software services in the AI era', home: 'Furtuna Din IT home', switch: '🇷🇴', switchLabel: 'Română', switchHref: '/', primaryNav: 'Primary navigation' };
 const navigation = [
-  { label: 'Workshop', href: '#workshop' },
-  { label: 'Questions', href: '#topics' },
-  { label: 'The Team', href: '#team' }
+  { label: copy.services, href: '#workshop' },
+  { label: copy.questions, href: '#topics' },
+  { label: copy.team, href: '#team' }
 ];
 ---
 
 <header class="site-header">
-  <a class="brand-lockup" href="#top" aria-label="Workshop home">
-    <span class="site-description">Commercial &amp; delivery transformation for Software Services in the age of AI</span>
+  <a class="brand-lockup" href="#top" aria-label={copy.home}>
+    <img class="brand-mark" src="/furtuna-mark.svg" width="64" height="64" alt="" />
+    <span class="brand-words"><strong>Furtuna</strong><strong>Din <em style="color: #bd4d1f">IT</em></strong></span>
+    <span class="brand-rule" aria-hidden="true"></span>
+    <span class="site-description">{copy.description}</span>
   </a>
-  <nav aria-label="Primary navigation">
+  <nav aria-label={copy.primaryNav}>
     {navigation.map((item) => <a href={item.href}>{item.label}</a>)}
-    <a class="contact-button" href="#contact">Contact <span aria-hidden="true">↗</span></a>
+    <a class="locale-switch" href={copy.switchHref} aria-label={`Switch to ${copy.switchLabel}`} title={`Switch to ${copy.switchLabel}`}><span aria-hidden="true">{copy.switch}</span></a>
+    <a class="contact-button" href="#contact">{copy.contact} <span aria-hidden="true">↗</span></a>
   </nav>
 </header>
 
@@ -22,9 +31,15 @@ const navigation = [
     color: var(--ink);
     display: flex;
     flex-shrink: 0;
-    gap: 12px;
+    gap: 10px;
     text-decoration: none;
   }
+
+  .brand-mark { flex: 0 0 58px; height: 58px; width: 58px; }
+  .brand-words { color: #143f61; display: grid; font-family: var(--display); font-size: 1.42rem; line-height: .82; text-transform: uppercase; }
+  .brand-words strong { font-weight: 800; }
+  .brand-words em { font-style: normal; }
+  .brand-rule { background: var(--ink); height: 58px; margin-inline: 10px 2px; opacity: .55; width: 1px; }
 
   .site-header {
     align-items: center;
@@ -37,16 +52,15 @@ const navigation = [
   .site-description {
     color: var(--ink);
     display: block;
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    line-height: 1.4;
-    max-width: 220px;
-    text-transform: uppercase;
+    font-size: 0.78rem;
+    font-weight: 500;
+    line-height: 1.35;
+    max-width: 210px;
   }
 
   nav { align-items: center; display: flex; gap: clamp(16px, 2.5vw, 38px); }
   nav a { align-items: center; color: var(--ink); display: inline-flex; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em; min-height: 44px; text-decoration: none; text-transform: uppercase; white-space: nowrap; }
+  nav a.locale-switch { border-bottom: 1px solid var(--cyan); font-size: 1.35rem; justify-content: center; min-width: 44px; }
   nav a:not(.contact-button):hover { color: var(--blue); }
   .brand-lockup:focus-visible, nav a:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
 
@@ -59,7 +73,9 @@ const navigation = [
   .contact-button span { color: var(--red); font-size: 1rem; margin-left: 6px; }
 
   @media (max-width: 700px) {
-    .brand-lockup { display: none; }
+    .brand-mark { flex-basis: 44px; height: 44px; width: 44px; }
+    .brand-words { font-size: 1.05rem; }
+    .brand-rule, .site-description { display: none; }
     .site-header { flex-wrap: wrap; gap: 12px; padding-block: 17px; }
     nav { flex-basis: 100%; gap: 8px; justify-content: space-between; }
   }

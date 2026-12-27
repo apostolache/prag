@@ -1,26 +1,33 @@
 ---
 import EpisodeCard from './EpisodeCard.astro';
-const episodes = [
-  ['PRAG 01', 'The end of the billable hour?', 'If AI makes software development dramatically cheaper, what exactly are software companies going to sell?'],
-  ['PRAG 02', 'Who owns the outcome?', 'The delivery model changes when clients stop buying activity and start demanding accountability.'],
-  ['PRAG 03', 'The economics of AI in software services', 'Where the margin goes when the cost of producing software falls.'],
-  ['PRAG 04', 'From projects to products', 'Why a project-shaped organization is increasingly a strategic liability.'],
-  ['PRAG 05', 'What happens to the software team?', 'The human architecture required after the technical shift.'],
-  ['PRAG 06', 'The new value proposition', 'A sharper story for a market that no longer needs more code.']
+interface Props { lang?: 'ro' | 'en'; }
+const { lang = 'ro' } = Astro.props;
+const roEpisodes = [
+  ['01', 'Sfârșitul orei facturabile?', 'Dacă AI face dezvoltarea software dramatic mai ieftină, ce urmează să vândă exact companiile de software?'],
+  ['02', 'Cine poartă rezultatul?', 'Modelul de livrare se schimbă atunci când clienții nu mai cumpără activitate, ci răspundere.'],
+  ['03', 'Economia AI în serviciile software', 'Unde se duce marja când costul producerii software scade.'],
+  ['04', 'De la proiecte la produse', 'De ce o organizație configurată pentru proiecte devine tot mai mult o vulnerabilitate strategică.'],
+  ['05', 'Ce se întâmplă cu echipa de software?', 'Arhitectura umană necesară după schimbarea tehnică.'],
+  ['06', 'Noua propunere de valoare', 'O poveste mai clară pentru o piață care nu mai are nevoie de mai mult cod.']
 ];
+const enEpisodes = [
+  ['01', 'The end of the billable hour?', 'If AI makes software development dramatically cheaper, what exactly are software companies going to sell?'],
+  ['02', 'Who owns the outcome?', 'The delivery model changes when clients stop buying activity and start demanding accountability.'],
+  ['03', 'The economics of AI in software services', 'Where the margin goes when the cost of producing software falls.'],
+  ['04', 'From projects to products', 'Why a project-shaped organization is increasingly a strategic liability.'],
+  ['05', 'What happens to the software team?', 'The human architecture required after the technical shift.'],
+  ['06', 'The new value proposition', 'A sharper story for a market that no longer needs more code.']
+];
+const episodes = lang === 'ro' ? roEpisodes : enEpisodes;
+const copy = lang === 'ro'
+  ? { eyebrow: 'Ascultați / citiți / reconsiderați', title: 'Episoade recente' }
+  : { eyebrow: 'Listen / read / reconsider', title: 'Latest episodes' };
 ---
 <section class="episodes section" id="episodes" aria-labelledby="episodes-title">
-  <div class="list-heading"><p class="eyebrow">Listen / read / reconsider</p><h2 id="episodes-title">Latest episodes</h2></div>
-  <div class="featured-wrap"><EpisodeCard label={episodes[0][0]} title={episodes[0][1]} description={episodes[0][2]} featured /></div>
-  <div class="episode-grid">{episodes.slice(1).map(([label, title, description]) => <EpisodeCard {label} {title} {description} />)}</div>
+  <div class="list-heading"><p class="eyebrow">{copy.eyebrow}</p><h2 id="episodes-title">{copy.title}</h2></div>
+  <div class="featured-wrap"><EpisodeCard label={episodes[0][0]} title={episodes[0][1]} description={episodes[0][2]} featured lang={lang} /></div>
+  <div class="episode-grid">{episodes.slice(1).map(([label, title, description]) => <EpisodeCard {label} {title} {description} lang={lang} />)}</div>
 </section>
-<script is:inline>
-  document.querySelectorAll('#episodes .episode-thumbnail').forEach((thumbnail) => {
-    thumbnail.src = Math.random() < 0.5
-      ? '/prag-episode-thumbnail.webp'
-      : '/prag-episode-thumbnail-reversed.webp';
-  });
-</script>
 <style>
   .section { padding: clamp(75px, 10vw, 140px) clamp(20px, 4vw, 64px); }.episodes { background: var(--paper); }.list-heading { align-items: flex-end; display: flex; justify-content: space-between; margin-bottom: 36px; }.eyebrow { color: var(--red); font-size: .67rem; font-weight: 700; letter-spacing: .1em; margin: 0; text-transform: uppercase; }.list-heading h2 { font-size: clamp(2.7rem, 5vw, 5rem); font-weight: 600; letter-spacing: -.06em; line-height: .8; margin: 0; text-transform: uppercase; }.episode-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 2px; }@media(max-width: 850px) { .episode-grid { grid-template-columns: repeat(2, 1fr); } }@media(max-width: 580px) { .list-heading { align-items: start; flex-direction: column; gap: 20px; }.episode-grid { grid-template-columns: 1fr; } }
 </style>

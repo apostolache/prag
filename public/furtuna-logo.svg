@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 150" role="img" aria-labelledby="title desc">
+  <title id="title">Furtuna Din IT</title>
+  <desc id="desc">Furtuna Din IT logo and consultancy descriptor</desc>
+  <g transform="translate(0 11) scale(2)">
+    <path d="M58 22C53 11 42 5 31 6 18 7 8 15 5 27c7-7 15-10 23-9 8 0 14 4 17 10 2-8 8-10 13-6Z" fill="#143f61"/>
+    <path d="M6 42c5 11 16 17 27 16 13-1 23-9 26-21-7 7-15 10-23 9-8 0-14-4-17-10-2 8-8 10-13 6Z" fill="#bd4d1f"/>
+  </g>
+  <g fill="#143f61" font-family="Montserrat, Arial, sans-serif" font-weight="800">
+    <text x="155" y="65" font-size="52">FURTUNA</text>
+    <text x="155" y="120" font-size="52">DIN <tspan fill="#bd4d1f">IT</tspan></text>
+  </g>
+  <rect x="465" y="30" width="2" height="90" fill="#0B1F33" opacity=".55"/>
+  <g fill="#0B1F33" font-family="Inter, Arial, sans-serif" font-size="26">
+    <text x="490" y="64">Consultancy for software</text>
+    <text x="490" y="96">services in the AI era</text>
+  </g>
+</svg>

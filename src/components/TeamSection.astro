@@ -1,5 +1,11 @@
 ---
-const team = [
+interface Props { lang?: 'ro' | 'en'; }
+const { lang = 'ro' } = Astro.props;
+const roTeam = [
+  { name: 'Andrei Postolache', role: 'Livrare și schimbare organizațională', portrait: 'andrei', image: '/pics/Andrei%20Postolache.jpeg', linkedin: 'https://ro.linkedin.com/in/andreipostolache', bio: 'Andrei este consultant în leadership și management. Aduse în atelier perspectiva livrării și a schimbării organizaționale: modul în care echipele își organizează munca, iau decizii și transformă angajamentele comerciale în rezultate. Accentul său este schimbarea practică a sistemului, nu doar a contractului.' },
+  { name: 'Emanuel Martonca', role: 'Prețuri și modele comerciale', portrait: 'emanuel', image: '/pics/Manu.jpg', linkedin: 'https://ro.linkedin.com/in/emartonca', bio: 'Emanuel aduce în atelier perspectiva prețurilor și a pieței comerciale. Explorează modul în care companiile de software definesc valoarea, își prețuiesc munca, gestionează riscul comercial și modelează așteptările clienților. Accentul său este un model comercial potrivit valorii oferite și realității livrării.' }
+];
+const enTeam = [
   {
     name: 'Andrei Postolache',
     role: 'Delivery & organizational change',
@@ -17,19 +23,23 @@ const team = [
     bio: 'Emanuel brings the pricing and commercial side of the workshop. He explores how software services businesses define value, price their work, manage commercial risk and shape client expectations. His focus is a commercial model that fits the value being offered and the realities of delivery.'
   }
 ];
+const team = lang === 'ro' ? roTeam : enTeam;
+const copy = lang === 'ro'
+  ? { eyebrow: 'Două perspective. O schimbare practică.', title: 'Echipa', intro: 'Lucrați cu noi împreună pentru a conecta modelele comercial și de livrare sau separat, pentru a vă concentra asupra zonei pe care trebuie să o schimbați.', biography: 'biografie', read: 'Citiți biografia lui', linkedin: 'LinkedIn' }
+  : { eyebrow: 'Two perspectives. One practical change.', title: 'The Team', intro: 'Work with us together to connect the commercial and delivery models, or separately to focus on the side you need to change.', biography: 'biography', read: 'Read', linkedin: 'LinkedIn' };
 ---
 
 <section class="team-section" id="team" aria-labelledby="team-title">
   <div class="team-heading">
-    <p class="eyebrow">Two perspectives. One practical change.</p>
-    <h2 id="team-title">The Team</h2>
+    <p class="eyebrow">{copy.eyebrow}</p>
+    <h2 id="team-title">{copy.title}</h2>
   </div>
-  <p class="team-intro">Work with us together to connect the commercial and delivery models, or separately to focus on the side you need to change.</p>
+  <p class="team-intro">{copy.intro}</p>
   <div class="team-grid">
     {team.map((person, index) => (
       <article class="team-member">
         <details class:list={['team-details', person.portrait]}>
-          <summary aria-label={`${person.name}, biography`} title={`Read ${person.name}'s biography`}>
+          <summary aria-label={`${person.name}, ${copy.biography}`} title={`${copy.read} ${person.name}`}>
             <div class="portrait">
               <img src={person.image} alt={person.name} loading="lazy" decoding="async" />
               <span class="team-number" aria-hidden="true">{index + 1}</span>
@@ -39,7 +49,7 @@ const team = [
           </summary>
           <div class="team-bio">
             <p>{person.bio}</p>
-            <a class="linkedin-link" href={person.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${person.name} on LinkedIn (opens in a new tab)`}>LinkedIn <span aria-hidden="true">↗</span></a>
+            <a class="linkedin-link" href={person.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${person.name} — LinkedIn (${lang === 'ro' ? 'se deschide într-o filă nouă' : 'opens in a new tab'})`}>LinkedIn <span aria-hidden="true">↗</span></a>
           </div>
         </details>
       </article>
@@ -68,7 +78,10 @@ const team = [
   summary::-webkit-details-marker { display: none; }
   summary:focus-visible { outline: 3px solid var(--team-accent); outline-offset: 6px; }
   .portrait { aspect-ratio: 1.18; background: var(--ink); overflow: hidden; position: relative; }
-  .portrait img { display: block; filter: grayscale(1); height: 100%; object-fit: cover; object-position: center top; position: absolute; width: 100%; }
+  .portrait img { display: block; filter: grayscale(1); height: 100%; object-fit: cover; object-position: center top; position: absolute; transition: filter .35s ease, transform .35s ease; width: 100%; }
+  summary:hover .portrait img,
+  summary:focus-visible .portrait img,
+  details[open] .portrait img { filter: grayscale(0); transform: scale(1.015); }
   .team-number { background: var(--ink); color: var(--paper); font-size: .65rem; font-weight: 600; left: 16px; padding: 7px 10px; position: absolute; top: 15px; }
   .bio-indicator { align-items: center; background: var(--team-accent); bottom: 16px; display: flex; font-size: 1.8rem; height: 44px; justify-content: center; line-height: 1; position: absolute; right: 16px; transition: background .15s ease, color .15s ease; width: 44px; }
   .bio-indicator::after { content: '+'; }
@@ -86,5 +99,5 @@ const team = [
   details[open] .team-bio { animation: reveal-bio .2s ease-out; }
   @keyframes reveal-bio { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
   @media (max-width: 600px) { .team-section { padding-block: 48px; } .team-heading { align-items: start; flex-direction: column; } .team-heading h2 { font-size: 3rem; } .team-grid { grid-template-columns: 1fr; gap: 36px; } .team-copy h3 { font-size: 1.5rem; } }
-  @media (prefers-reduced-motion: reduce) { details[open] .team-bio { animation: none; } .bio-indicator { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { details[open] .team-bio { animation: none; } .bio-indicator { transition: none; } .portrait img { transition: none; } }
 </style>

@@ -1,17 +1,33 @@
 ---
-const questions = [
-  { text: 'What is actually broken in your T&M model?', track: 'mixed' },
+interface Props { lang?: 'ro' | 'en'; }
+const { lang = 'ro' } = Astro.props;
+const roQuestions = [
+  { text: 'De ce clienții vor cumpăra din ce în ce mai puțin T&M?', track: 'mixed' },
+  { text: 'Ce cumpără clienții: timp, scop sau rezultate?', track: 'commercial' },
+  { text: 'Cine poartă riscul când lucrurile se schimbă?', track: 'commercial' },
+  { text: 'Cum gestionați riscul în modele comerciale mai sofisticate?', track: 'delivery' },
+  { text: 'Cum arată echipa mixtă de business winning?', track: 'mixed' },
+  { text: 'Ce modele comerciale puteți alege?', track: 'commercial' },
+  { text: 'Cum arată echipa care livrează AI first?', track: 'delivery' },
+  { text: 'Ce abilități sunt necesare angajaților? Dar liderilor?', track: 'delivery' }
+];
+const enQuestions = [
+  { text: 'Why clients will buy less and less T&M?', track: 'mixed' },
   { text: 'What are clients buying: time, scope or outcomes?', track: 'commercial' },
   { text: 'Who carries the risk when the work changes?', track: 'commercial' },
-  { text: 'How do you manage the risk?', track: 'delivery' },
-  { text: 'How does your delivery model need to change?', track: 'delivery' },
+  { text: 'How do you manage risk in more sophisticated commercial models?', track: 'delivery' },
+  { text: 'What does a hybrid business-winning team look like?', track: 'mixed' },
   { text: 'What are the commercial models you can choose from?', track: 'commercial' },
-  { text: 'What needs to change in how teams organize and decide?', track: 'delivery' },
-  { text: 'What are the skills your employees need?', track: 'delivery' }
+  { text: 'What does an AI-first delivery team look like?', track: 'delivery' },
+  { text: 'What are the skills your employees need? What about leaders?', track: 'delivery' }
 ];
+const questions = lang === 'ro' ? roQuestions : enQuestions;
+const heading = lang === 'ro'
+  ? { eyebrow: 'PROVOCĂRILE PE CARE LE ABORDĂM', title: 'Care sunt provocările:' }
+  : { eyebrow: "THE CHALLENGES WE'RE ADDRESSING", title: 'What are the challenges:' };
 ---
 <section class="questions section" id="topics" aria-labelledby="questions-title">
-  <div class="section-heading"><p class="eyebrow">Extract the signal from the noise</p><h2 id="questions-title">The questions behind the change:</h2></div>
+  <div class="section-heading"><p class="eyebrow">{heading.eyebrow}</p><h2 id="questions-title">{heading.title}</h2></div>
   <div class="question-grid">
     {questions.map((question, index) => <article class:list={['question', question.track === 'mixed' ? 'mixed-accent' : question.track === 'commercial' ? 'red-accent' : 'blue-accent']}><span>0{index + 1}</span><h3>{question.text}</h3></article>)}
   </div>

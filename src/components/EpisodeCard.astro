@@ -1,18 +1,21 @@
 ---
-interface Props { label: string; title: string; description: string; featured?: boolean; }
-const { label, title, description, featured = false } = Astro.props;
+interface Props { label: string; title: string; description: string; featured?: boolean; lang?: 'ro' | 'en'; }
+const { label, title, description, featured = false, lang = 'ro' } = Astro.props;
+const copy = lang === 'ro'
+  ? { fieldNotes: 'Notițe / servicii software', play: 'Redă episodul', alt: 'Furtuna Din IT', aria: 'Redă episodul pe YouTube (se deschide într-o filă nouă)' }
+  : { fieldNotes: 'Field notes / software services', play: 'Play episode', alt: 'Furtuna Din IT', aria: 'Play this episode on YouTube (opens in a new tab)' };
 const episodeUrl = 'https://www.youtube.com/watch?v=9J62hGda9BQ&list=RD9J62hGda9BQ&start_radio=1';
 ---
 
 <article class:list={['episode-card', { featured }]}>
-  <img class="episode-thumbnail" src="/prag-episode-thumbnail.webp" alt="PRAG podcast with Andrei Postolache and Emanuel Martonca" width="1600" height="900" loading="lazy" decoding="async" />
-  <a class="episode-content" href={episodeUrl} target="_blank" rel="noopener noreferrer" aria-label={`Play ${title} on YouTube (opens in a new tab)`}>
-    <div class="episode-topline"><span>{label}</span><span class="episode-index">Field notes / software services</span></div>
+  <img class="episode-thumbnail" src="/furtuna-mark.svg" alt={copy.alt} width="64" height="64" loading="lazy" decoding="async" />
+  <a class="episode-content" href={episodeUrl} target="_blank" rel="noopener noreferrer" aria-label={`${copy.aria}: ${title}`}>
+    <div class="episode-topline"><span>{label}</span><span class="episode-index">{copy.fieldNotes}</span></div>
     <div class="episode-body">
       <h3>{title}</h3>
       <p>{description}</p>
     </div>
-    <span class="play-link">Play episode <span aria-hidden="true">→</span></span>
+    <span class="play-link">{copy.play} <span aria-hidden="true">→</span></span>
   </a>
 </article>
 

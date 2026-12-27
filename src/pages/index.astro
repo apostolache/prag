@@ -7,45 +7,73 @@ import TeamSection from '../components/TeamSection.astro';
 import WorkshopSection from '../components/WorkshopSection.astro';
 import ContactSection from '../components/ContactSection.astro';
 import QuotesSection from '../components/QuotesSection.astro';
+const lang = 'ro';
+const copy = {
+	ro: {
+		title: 'Furtuna Din IT — Strategie, organizare, livrare',
+		description: 'Consultanță pentru companii de software în era AI: strategie, organizare și livrare.'
+	},
+	en: {
+		title: 'Furtuna Din IT — Strategy, organization, delivery',
+		description: 'Consultancy for software services in the AI era: strategy, organization and delivery.'
+	}
+}[lang];
 ---
 
-<html lang="en">
+<html lang={lang}>
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width" />
-		<meta name="theme-color" content="#f5f5f0" />
-		<title>Fixed Price can’t find a broken T&amp;M model</title>
-		<meta name="description" content="A workshop on pricing, commercial models, delivery and organizational change. With Emanuel Martonca and Andrei Postolache, together or separately." />
+		<meta name="theme-color" content="#0B1F33" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<title>{copy.title}</title>
+		<meta name="description" content={copy.description} />
+		<link rel="alternate" hreflang="ro" href="/" />
+		<link rel="alternate" hreflang="en" href="/en/" />
+		<link rel="alternate" hreflang="x-default" href="/" />
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+		<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Montserrat:wght@700;800&display=swap" rel="stylesheet" />
 	</head>
 	<body>
 		<main id="top">
 			<div class="masthead">
-				<Header />
-				<Hero />
+				<Header lang={lang} />
+				<Hero lang={lang} />
 			</div>
-			<QuestionGrid />
-			<WorkshopSection />
-			<QuotesSection />
-			<TeamSection />
-			<ContactSection />
+			<QuestionGrid lang={lang} />
+			<WorkshopSection lang={lang} />
+			<QuotesSection lang={lang} />
+			<TeamSection lang={lang} />
+			<ContactSection lang={lang} />
 		</main>
 	</body>
 </html>
 
 <style is:global>
-	@font-face { font-family: 'Apercu'; src: local('Apercu Regular'), local('Apercu'); font-weight: 400; font-display: swap; }
-	@font-face { font-family: 'Apercu'; src: local('Apercu Medium'); font-weight: 500 600; font-display: swap; }
-	@font-face { font-family: 'Apercu'; src: local('Apercu Bold'); font-weight: 700; font-display: swap; }
-	:root { --ink: #0A0A0A; --blue: #2457FF; --orange: #FF354F; --red: var(--orange); --paper: #F5F5F0; --line-dark: rgb(10 10 10 / 18%); --line-light: rgb(10 10 10 / 20%); --body: 'Apercu', 'Work Sans', sans-serif; --display: var(--body); font-family: var(--body); }
+	:root {
+		--ink: #0B1F33;
+		--navy: #0B1F33;
+		--blue: #47BBD3;
+		--cyan: #47BBD3;
+		--orange: #E8F500;
+		--yellow: #E8F500;
+		--red: var(--yellow);
+		--paper: #E6EEF2;
+		--mist: #E6EEF2;
+		--line-dark: rgb(11 31 51 / 18%);
+		--line-light: rgb(230 238 242 / 20%);
+		--body: 'Inter', sans-serif;
+		--display: 'Montserrat', 'Inter', sans-serif;
+		font-family: var(--body);
+	}
 	* { box-sizing: border-box; }
 	html { background: var(--ink); scroll-behavior: smooth; }
 	body { background: var(--paper); color: var(--ink); margin: 0; }
 	h1, h2, h3 { font-family: var(--display); }
-	main#top h1, main#top h2, main#top h3 { font-weight: 600; letter-spacing: 0; line-height: 1.04; text-transform: none; }
-	main#top h1 { font-size: clamp(3rem, 7vw, 7rem); max-width: 1000px; }
+	main#top h1, main#top h2, main#top h3 { font-weight: 800; letter-spacing: -.04em; line-height: 1.04; text-transform: none; }
+	main#top h1 { font-size: clamp(2.38rem, 4.9vw, 4.9rem); max-width: 1000px; }
+	main#top h1 .hero-accent { color: var(--yellow) !important; -webkit-text-fill-color: var(--yellow); }
 	main#top .intro { line-height: 1.55; }
 	main#top .closing-copy, main#top .footer-wordmark, main#top .topics a, main#top .wordmark { letter-spacing: 0; }
 	main#top .wordmark-cut::after, main#top .footer-wordmark span::after { display: none; }

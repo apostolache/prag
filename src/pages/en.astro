@@ -1,0 +1,63 @@
+---
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import QuestionGrid from '../components/QuestionGrid.astro';
+import TeamSection from '../components/TeamSection.astro';
+import WorkshopSection from '../components/WorkshopSection.astro';
+import ContactSection from '../components/ContactSection.astro';
+import QuotesSection from '../components/QuotesSection.astro';
+const lang = 'en';
+---
+
+<html lang={lang}>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="theme-color" content="#0B1F33" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<title>Furtuna Din IT — Strategy, organization, delivery</title>
+		<meta name="description" content="Consultancy for software services in the AI era: strategy, organization and delivery." />
+		<link rel="alternate" hreflang="ro" href="/" />
+		<link rel="alternate" hreflang="en" href="/en/" />
+		<link rel="alternate" hreflang="x-default" href="/" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Montserrat:wght@700;800&display=swap" rel="stylesheet" />
+	</head>
+	<body>
+		<main id="top">
+			<div class="masthead">
+				<Header lang={lang} />
+				<Hero lang={lang} />
+			</div>
+			<QuestionGrid lang={lang} />
+			<WorkshopSection lang={lang} />
+			<QuotesSection lang={lang} />
+			<TeamSection lang={lang} />
+			<ContactSection lang={lang} />
+		</main>
+	</body>
+</html>
+
+<style is:global>
+	@font-face { font-family: 'Apercu'; src: local('Apercu Regular'), local('Apercu'); font-weight: 400; font-display: swap; }
+	:root {
+		--ink: #0B1F33; --navy: #0B1F33; --blue: #47BBD3; --cyan: #47BBD3;
+		--orange: #E8F500; --yellow: #E8F500; --red: var(--yellow);
+		--paper: #E6EEF2; --mist: #E6EEF2;
+		--line-dark: rgb(11 31 51 / 18%); --line-light: rgb(230 238 242 / 20%);
+		--body: 'Inter', sans-serif; --display: 'Montserrat', 'Inter', sans-serif;
+		font-family: var(--body);
+	}
+	* { box-sizing: border-box; }
+	html { background: var(--ink); scroll-behavior: smooth; }
+	body { background: var(--paper); color: var(--ink); margin: 0; }
+	h1, h2, h3 { font-family: var(--display); }
+	main#top h1, main#top h2, main#top h3 { font-weight: 800; letter-spacing: -.04em; line-height: 1.04; text-transform: none; }
+	main#top h1 { font-size: clamp(2.38rem, 4.9vw, 4.9rem); max-width: 1000px; }
+	main#top h1 .hero-accent { color: var(--yellow) !important; -webkit-text-fill-color: var(--yellow); }
+	main#top .intro { line-height: 1.55; }
+	@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+	::selection { background: var(--blue); color: var(--paper); }
+	.masthead { background: var(--paper); }
+</style>
