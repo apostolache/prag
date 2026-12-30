@@ -2,8 +2,8 @@
 interface Props { lang?: 'ro' | 'en'; }
 const { lang = 'ro' } = Astro.props;
 const roQuestions = [
-  { text: 'De ce clienții vor cumpăra din ce în ce mai puțin T&M?', track: 'mixed' },
   { text: 'Ce cumpără clienții: timp, scop sau rezultate?', track: 'commercial' },
+  { text: 'De ce clienții vor cumpăra din ce în ce mai puțin T&M?', track: 'mixed' },
   { text: 'Cine poartă riscul când lucrurile se schimbă?', track: 'commercial' },
   { text: 'Cum gestionați riscul în modele comerciale mai sofisticate?', track: 'delivery' },
   { text: 'Cum arată echipa mixtă de business winning?', track: 'mixed' },
@@ -12,8 +12,8 @@ const roQuestions = [
   { text: 'Ce abilități sunt necesare angajaților? Dar liderilor?', track: 'delivery' }
 ];
 const enQuestions = [
-  { text: 'Why clients will buy less and less T&M?', track: 'mixed' },
   { text: 'What are clients buying: time, scope or outcomes?', track: 'commercial' },
+  { text: 'Why clients will buy less and less T&M?', track: 'mixed' },
   { text: 'Who carries the risk when the work changes?', track: 'commercial' },
   { text: 'How do you manage risk in more sophisticated commercial models?', track: 'delivery' },
   { text: 'What does a hybrid business-winning team look like?', track: 'mixed' },
@@ -33,7 +33,7 @@ const heading = lang === 'ro'
   </div>
 </section>
 <style>
-  .questions { background: var(--ink); color: var(--paper); }
+  .questions { background: var(--ink); color: var(--paper); display: flex; flex-direction: column; }
   .section { padding: clamp(36px, 4vw, 60px) clamp(20px, 4vw, 64px); }
   .section-heading { max-width: 780px; }
   .eyebrow { color: var(--orange-light); font-size: .67rem; font-weight: 700; letter-spacing: .11em; margin: 0 0 14px; text-transform: uppercase; }

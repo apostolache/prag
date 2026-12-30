@@ -1,5 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
   <title id="title">Furtuna Din IT storm mark</title>
-  <path d="M58 22C53 11 42 5 31 6 18 7 8 15 5 27c7-7 15-10 23-9 8 0 14 4 17 10 2-8 8-10 13-6Z" fill="#143f61"/>
-  <path d="M6 42c5 11 16 17 27 16 13-1 23-9 26-21-7 7-15 10-23 9-8 0-14-4-17-10-2 8-8 10-13 6Z" fill="#bd4d1f"/>
+  <g transform="rotate(180 32 32)">
+    <path d="M58 22C53 11 42 5 31 6 18 7 8 15 5 27c7-7 15-10 23-9 8 0 14 4 17 10 2-8 8-10 13-6Z" fill="#143f61"/>
+    <path d="M6 42c5 11 16 17 27 16 13-1 23-9 26-21-7 7-15 10-23 9-8 0-14-4-17-10-2 8-8 10-13 6Z" fill="#bd4d1f"/>
+  </g>
 </svg>

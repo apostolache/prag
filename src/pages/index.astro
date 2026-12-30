@@ -70,8 +70,9 @@ const copy = {
 		font-family: var(--body);
 	}
 	* { box-sizing: border-box; }
-	html { background: var(--ink); scroll-behavior: smooth; }
+	html { background: var(--ink); scroll-behavior: smooth; scroll-snap-type: y mandatory; }
 	body { background: var(--paper); color: var(--ink); margin: 0; }
+	main#top > .masthead, main#top > section { min-height: 100vh; min-height: 100dvh; scroll-snap-align: start; scroll-snap-stop: always; }
 	h1, h2, h3 { font-family: var(--display); }
 	main#top h1, main#top h2, main#top h3 { font-weight: 800; letter-spacing: -.04em; line-height: 1.04; text-transform: none; }
 	main#top h1 { font-size: clamp(2.38rem, 4.9vw, 4.9rem); max-width: 1000px; }
